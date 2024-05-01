@@ -27,3 +27,16 @@ Specify the profile targeted by the bsky command (= the name that identifies the
 > bsky --profile C timeline  # <- Display the timeline of account (handle) C
 > ```
 
+The format of the option part is as follows:
+
+```-P <profile name>```
+
+or
+
+```--profile <profile name>```
+
+`<profile name>` specifies any character string that meets the following conditions. Can be the same as or different from the handle name.
+
+- The first character is alphanumeric character.
+- The second and subsequent characters are alphanumeric characters, . (period), _ (underscore), - (hyphen).
+
