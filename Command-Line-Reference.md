@@ -280,3 +280,15 @@ y only the specified targets. If omitted, all targets will be displayed.
 | `--path` | Display path information for related directories and files. |
 | `--config` | Display customization information. |
 | `--profile` | Displays the profile name of the active (not logged out) session. `(default)` is the session when no profile option is specified as a global option. |
+
+## Command list help display (`help`)
+Display a list of commands.
+
+```bsky help```
+
+## bsky command version number display (`version`)
+Displays the version number of the bsky command.
+
+This is the same as specifying --version as a global option.
+
+```bsky version```
