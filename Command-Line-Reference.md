@@ -211,10 +211,33 @@ Like the specified post.
 
 As a result of the execution, the uri (AT-URI) and cid of the post to be liked will be displayed.
 
+## Displaying threads (reply-related posts) (`thread`)
+Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
 
+```bsky --index <index number> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output- id]```
 
+```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output -id]```
 
+- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate which posts will be displayed in the thread.
+- `--depth <maximum number of levels to display replies to specified post>` specifies the maximum number of layers to display in the chain (layers) of replies to replies... to the specified post. You can specify a value from 0 to 1000 (default is 6 if the `--depth` option is omitted).
+- `--parent-height <maximum number of levels to display replies to from specified post>` specifies the maximum number of levels to display the chain (layer) of reply destination from the specified post. You can specify a value from 0 to 1000 (default is 80 if the `--parent-height` option is omitted).
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
+As a result, reply-related threads centered on the specified post will be displayed. The index number of the specified post is 0, the reply destination direction is a negative number, and the reply to the post is a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
+
+## Profile display (`profile`)
+Displays the specified user's profile.
+
+```bsky profile --actor <handle or DID> [--output-id]```
+
+```bsky profile --handle <handle> [--output-id]```
+
+```bsky profile --did <DID> [--output-id]```
+
+- `--actor`, `--handle`, `--did` specify the user. The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
+  - If both are omitted, the logged in user's own profile information will be displayed.
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
 
 
