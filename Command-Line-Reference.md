@@ -40,3 +40,19 @@ or
 - The first character is alphanumeric character.
 - The second and subsequent characters are alphanumeric characters, . (period), _ (underscore), - (hyphen).
 
+## Force session refresh (`--session-refresh`)
+In order to manage the session (login status) with the Bluesky server, information identifying the session is exchanged with the Bluesky server. This information is updated periodically for security reasons. Therefore, if you use the bsky command to connect to the Bluesky server using expired session identification information, an expired error will occur. The bsky command detects expiration errors and automatically updates session identification information.
+
+If you are unable to connect to the Bluesky server for some reason due to session information, specifying this option will force an update, which may resolve the issue. However, please use it only when a problem occurs and do not specify it unnecessarily.
+
+The format of the option part is as follows:
+
+```--session-refresh```
+
+## Version information display
+Displays version information of the bsky command. If this option is specified, other options and commands are ignored.
+
+The format of the option part is as follows:
+
+```--version```
+
