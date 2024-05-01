@@ -154,6 +154,39 @@ Displays the feed (posts) of the specified user.
 - `--next` instructs to display the continuation of the number of items displayed with the previous `author-feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
+## Post (`post`)
+Post. Currently only text can be specified.
+
+```bsky post --text '<text>'```
+
+- `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+
+As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+## Reply (`reply`)
+Reply to the specified post. Currently only text can be specified.
+
+```bsky reply --index <index number> --text '<text>'```
+
+```bsky reply --uri <AT-URI> --cid <CID> --text '<text>'```
+
+- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
+- `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+
+As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+## Repost (`repost`)
+Repost (share to your followers) the specified post.
+
+```bsky repost --index <index number>```
+
+```bsky repost --uri <AT-URI> --cid <CID>```
+
+- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
+
+
 
 
 
