@@ -239,9 +239,44 @@ Displays the specified user's profile.
   - If both are omitted, the logged in user's own profile information will be displayed.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
+## Displaying bsky command related information (`info`)
+Displays information related to the bsky command.
 
+```bsky info <subcommand>```
 
+The following values can be specified for `<subcommand>`.
 
+| `<subcommand>` | Display content |
+| --- | --- |
+| session | Information about the session<br>Login status, handle, display index, etc. |
+| meta | bsky command meta information.<br>such as path and customization configurations. |
 
+### `session` subcommand
+```bsky info session [<display target option>]```
 
+By specifying the following display target options, you can display only the specified targets. If omitted, all targets will be displayed.
 
+| `<display target option>` | Display content |
+| --- | --- |
+| `--all` | Show all targets. |
+| `--which` | Displays the session information storage file path. |
+| `--status` | Display login status. |
+| `--login` | Display login date and time. |
+| `--refresh` | Displays the latest session identification information update date and time. |
+| `--handle` | Displays the handle of the logged in user. |
+| `--did` | Displays the DID of the logged in user. |
+| `--index` | Displays display index information (index number) for timeline/feed/thread commands, etc. If the `--output-id` option is also specified, internal identification information such as AT-URI and cid corresponding to the index number will also be displayed. |
+| `--cursor` | Displays cursor information when paging by specifying the `--next` option with the timeline/feed/thread command, etc. |
+| `--output-id` | Also display internal identification information for some displays. |
+
+### `meta` subcommand
+```bsky info meta [<display target option>]```
+
+y only the specified targets. If omitted, all targets will be displayed.
+
+| `<display target option>` | Display content |
+| --- | --- |
+| `--all` | Show all targets. |
+| `--path` | Display path information for related directories and files. |
+| `--config` | Display customization information. |
+| `--profile` | Displays the profile name of the active (not logged out) session. `(default)` is the session when no profile option is specified as a global option. |
