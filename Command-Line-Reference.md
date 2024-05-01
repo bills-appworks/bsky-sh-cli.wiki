@@ -9,9 +9,9 @@ Parts enclosed in `[]` mean they can be omitted. For example, `[--password <pass
 
 `<global options>` are options that control the general behavior of the bsky command. See [Global options](#global-options) for details.
 
-`<command>` specifies the function that the bsky command performs. See the [Command-specific reference](#Command-specific reference) for details. Currently, most commands require a session to be established using the login command.
+`<command>` specifies the function that the bsky command performs. See the [Reference by command](#reference-by-command) for details. Currently, most commands require a session to be established using the login command.
 
-`<parameters>` are options that controls the behavior of `<command>`. For details, see [Command-specific reference](#Command-specific reference).
+`<parameters>` are options that controls the behavior of `<command>`. For details, see [Reference by command](#reference-by-command).
 
 # Global options
 ## Specifying the profile (`-P`, `--profile`)
@@ -80,4 +80,34 @@ You can display help for each command by specifying help next to each command as
 | info | Displays information related to the bsky command. | [](#) |
 | help | Display help information for a list of commands. | [](#) |
 | version | Displays version information for the bsky command. | [](#) |
+
+# Reference by command
+Details for each command outlined in [Command](#command) are provided below.
+
+## Login (`login`)
+Performs authentication and establishes a session (login state) with the specified account.
+
+```bsky login [--handle <handle name>] [--password <password>]```
+
+-  For <handle name>, specify the username of the Bluesky account you are using. The at sign at the beginning of the username is not required. Login using email address is not possible at this time. For the Bluesky default account, the domain name (.bsky.social) is optional. You can also specify a domain that you have set up yourself.
+-  For <password>, specify the password corresponding to the handle (user name).
+
+If you omit either or both of --handle and --password, a prompt will appear on the screen allowing you to enter the omitted item.
+
+Authentication also supports 2FA (two-factor authentication). If 2FA is enabled, you will be asked to enter the sign in code. An email with a sign in code will be sent to the email address registered in your account. Enter the sign in code in the email to complete the authentication.
+
+## Logout (`logout`)
+Discards the session (login state).
+
+```bsky logout```
+
+## Timeline display (`timeline`)
+Displays the timeline of the account you are logged in to (posts by yourself and users you follow, etc.).
+
+```bsky timeline [--limit <maximum display count>] [--next] [--output-id]```
+
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the --limit option is omitted).
+- `--next` instructs to display the continuation of the number of items displayed with the previous timeline command.
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+
 
