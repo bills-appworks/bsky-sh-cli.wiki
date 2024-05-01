@@ -1,2 +1,3 @@
-- [README‐ja](README‐ja)
-- [コマンドラインリファレンス](コマンドラインリファレンス)
+# bsky-sh-cli (Bluesky in the shell) wiki
+- [[README‐ja]]
+- [[コマンドラインリファレンス]]
