@@ -184,7 +184,35 @@ Repost (share to your followers) the specified post.
 ```bsky repost --uri <AT-URI> --cid <CID>```
 
 - `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
--  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to be reposted.
+
+## Quote post (`quote`)
+Quoting and posting the specified post. Currently only text can be specified.
+
+```bsky quote --index <index number> --text '<text>'```
+
+```bsky quote --uri <AT-URI> --cid <CID> --text '<text>'```
+
+- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
+- `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+
+As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+## Like (`like`)
+Like the specified post.
+
+```bsky like --index <index number>```
+
+```bsky like --uri <AT-URI> --cid <CID>```
+
+- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to be liked.
+
+As a result of the execution, the uri (AT-URI) and cid of the post to be liked will be displayed.
+
+
+
 
 
 
