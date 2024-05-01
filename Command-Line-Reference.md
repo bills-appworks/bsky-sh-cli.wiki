@@ -92,7 +92,7 @@ Performs authentication and establishes a session (login state) with the specifi
 -  For <handle name>, specify the username of the Bluesky account you are using. The at sign at the beginning of the username is not required. Login using email address is not possible at this time. For the Bluesky default account, the domain name (.bsky.social) is optional. You can also specify a domain that you have set up yourself.
 -  For <password>, specify the password corresponding to the handle (user name).
 
-If you omit either or both of --handle and --password, a prompt will appear on the screen allowing you to enter the omitted item.
+If you omit either or both of `--handle` and `--password`, a prompt will appear on the screen allowing you to enter the omitted item.
 
 Authentication also supports 2FA (two-factor authentication). If 2FA is enabled, you will be asked to enter the sign in code. An email with a sign in code will be sent to the email address registered in your account. Enter the sign in code in the email to complete the authentication.
 
@@ -106,7 +106,7 @@ Displays the timeline of the account you are logged in to (posts by yourself and
 
 ```bsky timeline [--limit <maximum display count>] [--next] [--output-id]```
 
-- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the --limit option is omitted).
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `timeline` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
@@ -127,10 +127,32 @@ Displays posts from the specified custom feed (feed generator).
   - `https://bsky.app/profile/<handle or DID>/feed/<record key>`
   - For example, the feed URL for bsky.app user's `whats-hot` record key is as follows:
   - `https://bsky.app/profile/bsky.app/feed/whats-hot`
-- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the --limit option is omitted).
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
+## Specified user feed display (`author-feed`)
+Displays the feed (posts) of the specified user.
+
+```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+
+```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+
+```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+
+- `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
+- `--filter <filter>` indicates the type of posts to display. The following can be specified.
+
+| String specified in `<filter>` | Filter summary |
+| --- | --- |
+| `posts-with-replies` | Displays posts with replies. This is the default if the `--filter` option is not specified. |
+| `posts-no-replies` | Displays posts that do not contain replies. |
+| `posts-with-media` | Displays posts that have attached (embedded) media such as images. |
+| `posts-and-author-threads` | Displays posts without replies and threads of only the specified user. |
+
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
+- `--next` instructs to display the continuation of the number of items displayed with the previous `author-feed` command.
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
 
 
