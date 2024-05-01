@@ -107,7 +107,35 @@ Displays the timeline of the account you are logged in to (posts by yourself and
 ```bsky timeline [--limit <maximum display count>] [--next] [--output-id]```
 
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the --limit option is omitted).
-- `--next` instructs to display the continuation of the number of items displayed with the previous timeline command.
+- `--next` instructs to display the continuation of the number of items displayed with the previous `timeline` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+
+## Custom feed display (`feed`)
+Displays posts from the specified custom feed (feed generator).
+
+```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+
+```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+
+```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+
+```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id]```
+
+- `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
+- `--record-key <record key>` is an identification string for the user creating the custom feed (feed generator). For example, a typical record key for bsky.app users is `whats-hot` (the one suggested as "Discover" when creating an account).
+- `[--url] <bsky.app feed URL>` specifies the URL to display the custom feed (feed generator) in the Bluesky official client. Generally, the format is as follows.
+  - `https://bsky.app/profile/<handle or DID>/feed/<record key>`
+  - For example, the feed URL for bsky.app user's `whats-hot` record key is as follows:
+  - `https://bsky.app/profile/bsky.app/feed/whats-hot`
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the --limit option is omitted).
+- `--next` instructs to display the continuation of the number of items displayed with the previous `feed` command.
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+
+
+
+
+
+
+
 
 
