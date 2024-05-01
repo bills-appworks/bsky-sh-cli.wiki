@@ -56,3 +56,28 @@ The format of the option part is as follows:
 
 ```--version```
 
+# Command
+Below is a list of commands as of the time this document was created/updated. Please note that there may be differences from the actual situation due to maintenance reasons.
+
+You can display help for each command by specifying help next to each command as shown below.
+
+```bsky <command> help```
+
+| Command name | Overview | Reference by command |
+| --- | --- | --- |
+| login | Establishes a session with the specified account (handle). | [](#) |
+| logout | Discards the current session. | [](#) |
+| timeline | Displays your own account's timeline. | [](#) |
+| feed | Displays a custom feed (feed generator). | [](#) |
+| author-feed | Displays the specified user's feed (posts). | [](#) |
+| post | Posts a post (currently text only). | [](#) |
+| reply | Reply to the specified post. | [](#) |
+| repost | Repost (share to followers) the specified post. | [](#) |
+| quote | Quoting the specified post and posting it (currently text only). | [](#) |
+| like | Like the specified post. | [](#) |
+| thread | Displays the thread (reply relationship) regarding the specified post. | [](#) |
+| profile | Displays the specified user's profile. | [](#) |
+| info | Displays information related to the bsky command. | [](#) |
+| help | Display help information for a list of commands. | [](#) |
+| version | Displays version information for the bsky command. | [](#) |
+
