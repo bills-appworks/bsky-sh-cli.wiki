@@ -52,7 +52,7 @@ You can post by running the command line below.
 
 ```bsky post --text '<Post content text>'```
 
-At this time, it is not possible to specify images, etc., only text.
+The image can be specified as a local file using the `--image` option. Only the URL of the image will be displayed on the timeline etc.
 
 ### Reply
 You can reply to the displayed post by executing the command line below.
@@ -120,6 +120,8 @@ This tool uses the following tools in addition to general Unix-like tools used i
 We would like to thank everyone who provides and maintains the execution environment and tools.
 
 - curl
+- file (libmagic)
+  - Only when using images
 - jq
 - sed (GNU sed)
 
