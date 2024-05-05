@@ -91,7 +91,7 @@ For example, to get help for the `post` command, run it as follows:
   - Reply to post/Reost/Quoted Repost/Like
   - Specified user profile display and feed display
 - Things impossible
-  - Attach and display image files (only display URL)
+  - Displaying images (only display URL)
   - Hide mute and block targets
   - Execution of commands and APIs that do not require authentication when not logged in
   - Many other functions
