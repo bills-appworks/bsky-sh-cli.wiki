@@ -3,6 +3,8 @@ The part enclosed in `<>` means to specify the corresponding string. For example
 
 Parts enclosed in `[]` mean they can be omitted. For example, `[--password <password>]` is intended to mean that the `--password` option and entering the password string are optional.
 
+`...` means that the part before it can be specified multiple times.
+
 # General format
 
 ```bsky [<global options>] <command> [<parameters>]```
@@ -157,68 +159,80 @@ Displays the feed (posts) of the specified user.
 ## Post (`post`)
 Post. Currently only text can be specified.
 
-```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]...```
+```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
+- `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
+  - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
 ## Reply (`reply`)
 Reply to the specified post. Currently only text can be specified.
 
-```bsky reply --index <index number> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]...```
+```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
 
-```bsky reply --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]...```
+```bsky reply --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
 
-- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
+- `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
+  - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
 ## Repost (`repost`)
 Repost (share to your followers) the specified post.
 
-```bsky repost --index <index number>```
+```bsky repost --index <index>```
 
 ```bsky repost --uri <AT-URI> --cid <CID>```
 
-- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to be reposted.
 
 ## Quote post (`quote`)
 Quoting and posting the specified post. Currently only text can be specified.
 
-```bsky quote --index <index number> --text '<text>'```
+```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>]```
 
-```bsky quote --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]...```
+```bsky quote --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
 
-- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
+- `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
+  - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+
+If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
 ## Like (`like`)
 Like the specified post.
 
-```bsky like --index <index number>```
+```bsky like --index <index>```
 
 ```bsky like --uri <AT-URI> --cid <CID>```
 
-- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to be liked.
 
 As a result of the execution, the uri (AT-URI) and cid of the post to be liked will be displayed.
@@ -226,17 +240,17 @@ As a result of the execution, the uri (AT-URI) and cid of the post to be liked w
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
 
-```bsky --index <index number> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output- id]```
+```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output- id]```
 
 ```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output -id]```
 
-- `--index <index number>` specifies the value of `[ViewIndex:<index number>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate which posts will be displayed in the thread.
 - `--depth <maximum number of levels to display replies to specified post>` specifies the maximum number of layers to display in the chain (layers) of replies to replies... to the specified post. You can specify a value from 0 to 1000 (default is 6 if the `--depth` option is omitted).
 - `--parent-height <maximum number of levels to display replies to from specified post>` specifies the maximum number of levels to display the chain (layer) of reply destination from the specified post. You can specify a value from 0 to 1000 (default is 80 if the `--parent-height` option is omitted).
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 
-As a result, reply-related threads centered on the specified post will be displayed. The index number of the specified post is 0, the reply destination direction is a negative number, and the reply to the post is a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
+As a result, reply-related threads centered on the specified post will be displayed. The index of the specified post is 0, the reply direction is an index starting with a negative number, and the reply to the post is an index starting with a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
 
 ## Profile display (`profile`)
 Displays the specified user's profile.
