@@ -315,6 +315,6 @@ Display a list of commands.
 ## bsky command version number display (`version`)
 Displays the version number of the bsky command.
 
-This is the same as specifying --version as a global option.
+This is the same as specifying `--version` as a global option.
 
 ```bsky version```
