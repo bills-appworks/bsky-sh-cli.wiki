@@ -159,7 +159,7 @@ Displays the feed (posts) of the specified user.
 ## Post (`post`)
 Post. Currently only text can be specified.
 
-```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
+```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
@@ -168,6 +168,7 @@ Post. Currently only text can be specified.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
 
@@ -176,9 +177,9 @@ If you specify an image, a link card will not be generated even if a link URL ex
 ## Reply (`reply`)
 Reply to the specified post. Currently only text can be specified.
 
-```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
+```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
-```bsky reply --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
+```bsky reply --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
@@ -189,6 +190,7 @@ Reply to the specified post. Currently only text can be specified.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
 
@@ -207,9 +209,9 @@ Repost (share to your followers) the specified post.
 ## Quote post (`quote`)
 Quoting and posting the specified post. Currently only text can be specified.
 
-```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>]```
+```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
-```bsky quote --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>]```
+```bsky quote --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
@@ -220,6 +222,7 @@ Quoting and posting the specified post. Currently only text can be specified.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
 As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
 
