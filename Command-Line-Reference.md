@@ -106,22 +106,23 @@ Discards the session (login state).
 ## Timeline display (`timeline`)
 Displays the timeline of the account you are logged in to (posts by yourself and users you follow, etc.).
 
-```bsky timeline [--limit <maximum display count>] [--next] [--output-id]```
+```bsky timeline [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `timeline` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Custom feed display (`feed`)
 Displays posts from the specified custom feed (feed generator).
 
-```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--record-key <record key>` is an identification string for the user creating the custom feed (feed generator). For example, a typical record key for bsky.app users is `whats-hot` (the one suggested as "Discover" when creating an account).
@@ -132,15 +133,16 @@ Displays posts from the specified custom feed (feed generator).
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Specified user feed display (`author-feed`)
 Displays the feed (posts) of the specified user.
 
-```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--filter <filter>` indicates the type of posts to display. The following can be specified.
@@ -155,6 +157,7 @@ Displays the feed (posts) of the specified user.
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `author-feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Post (`post`)
 Post. Currently only text can be specified.
@@ -243,15 +246,16 @@ As a result of the execution, the uri (AT-URI) and cid of the post to be liked w
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
 
-```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output- id]```
+```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via]```
 
-```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output -id]```
+```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate which posts will be displayed in the thread.
 - `--depth <maximum number of levels to display replies to specified post>` specifies the maximum number of layers to display in the chain (layers) of replies to replies... to the specified post. You can specify a value from 0 to 1000 (default is 6 if the `--depth` option is omitted).
 - `--parent-height <maximum number of levels to display replies to from specified post>` specifies the maximum number of levels to display the chain (layer) of reply destination from the specified post. You can specify a value from 0 to 1000 (default is 80 if the `--parent-height` option is omitted).
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 As a result, reply-related threads centered on the specified post will be displayed. The index of the specified post is 0, the reply direction is an index starting with a negative number, and the reply to the post is an index starting with a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
 
