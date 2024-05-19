@@ -67,22 +67,22 @@ You can display help for each command by specifying help next to each command as
 
 | Command name | Overview | Reference by command |
 | --- | --- | --- |
-| login | Establishes a session with the specified account (handle). | [](#) |
-| logout | Discards the current session. | [](#) |
-| timeline | Displays your own account's timeline. | [](#) |
-| feed | Displays a custom feed (feed generator). | [](#) |
-| author-feed | Displays the specified user's feed (posts). | [](#) |
-| post | Posts a post (currently text only). | [](#) |
-| reply | Reply to the specified post. | [](#) |
-| repost | Repost (share to followers) the specified post. | [](#) |
-| quote | Quoting the specified post and posting it (currently text only). | [](#) |
-| like | Like the specified post. | [](#) |
-| thread | Displays the thread (reply relationship) regarding the specified post. | [](#) |
-| profile | Displays the specified user's profile. | [](#) |
-| info | Displays information related to the bsky command. | [](#) |
-| size | Displays the number of characters in the specified text. | [](#) |
-| help | Display help information for a list of commands. | [](#) |
-| version | Displays version information for the bsky command. | [](#) |
+| login | Establishes a session with the specified account (handle). | [Login (`login`)](#login-login) |
+| logout | Discards the current session. | [Logout (`logout`)](#logout-logout) |
+| timeline | Displays your own account's timeline. | [Timeline display (`timeline`)](#timeline-display-timeline) |
+| feed | Displays a custom feed (feed generator). | [Custom feed display (`feed`)](#custom-feed-display-feed) |
+| author-feed | Displays the specified user's feed (posts). | [Specified user feed display (`author-feed`)](#specified-user-feed-display-author-feed) |
+| post | Posts a post (currently text only). | [Post (`post`)](#post-post) |
+| reply | Reply to the specified post. | [Reply (`reply`)](#reply-reply) |
+| repost | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
+| quote | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
+| like | Like the specified post. | [Like (`like`)](#like-like) |
+| thread | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
+| profile | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
+| info | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
+| size | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
+| help | Display help information for a list of commands. | [Command list help display (`help`)](#command-list-help-display-help) |
+| version | Displays version information for the bsky command. | [bsky command version number display (`version`)](#bsky-command-version-number-display-version) |
 
 # Reference by command
 Details for each command outlined in [Command](#command) are provided below.
