@@ -80,6 +80,7 @@ You can display help for each command by specifying help next to each command as
 | thread | Displays the thread (reply relationship) regarding the specified post. | [](#) |
 | profile | Displays the specified user's profile. | [](#) |
 | info | Displays information related to the bsky command. | [](#) |
+| size | Displays the number of characters in the specified text. | [](#) |
 | help | Display help information for a list of commands. | [](#) |
 | version | Displays version information for the bsky command. | [](#) |
 
@@ -313,6 +314,23 @@ y only the specified targets. If omitted, all targets will be displayed.
 | `--path` | Display path information for related directories and files. |
 | `--config` | Display customization information. |
 | `--profile` | Displays the profile name of the active (not logged out) session. `(default)` is the session when no profile option is specified as a global option. |
+
+## Size display (`size`)
+Displays the number of characters in the specified text.
+
+```bsky size [--text '<text>'] [--text-files '<test file path>[:...]'] [--count-only]```
+
+- `--text '<text>'` specifies the text of the post candidate whose character count is to be displayed. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+- `--text-files '<text file path>[:...]'` specifies the path of the file containing the text of the post candidate whose character count is to be displayed. For multiple files, specify them by separating them with colons.
+- `--count-only` displays only the number of characters if specified.
+
+Either `--text` or `--text-files` must be specified.
+
+Newlines at the end of `<text>` are ignored.
+
+URL shortening is not currently supported.
+
+If `--count-only` is not specified, whether the post limit of 300 characters is exceeded or not and the text file path will also be displayed.
 
 ## Command list help display (`help`)
 Display a list of commands.
