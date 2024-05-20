@@ -67,21 +67,23 @@ You can display help for each command by specifying help next to each command as
 
 | Command name | Overview | Reference by command |
 | --- | --- | --- |
-| login | Establishes a session with the specified account (handle). | [](#) |
-| logout | Discards the current session. | [](#) |
-| timeline | Displays your own account's timeline. | [](#) |
-| feed | Displays a custom feed (feed generator). | [](#) |
-| author-feed | Displays the specified user's feed (posts). | [](#) |
-| post | Posts a post (currently text only). | [](#) |
-| reply | Reply to the specified post. | [](#) |
-| repost | Repost (share to followers) the specified post. | [](#) |
-| quote | Quoting the specified post and posting it (currently text only). | [](#) |
-| like | Like the specified post. | [](#) |
-| thread | Displays the thread (reply relationship) regarding the specified post. | [](#) |
-| profile | Displays the specified user's profile. | [](#) |
-| info | Displays information related to the bsky command. | [](#) |
-| help | Display help information for a list of commands. | [](#) |
-| version | Displays version information for the bsky command. | [](#) |
+| `login` | Establishes a session with the specified account (handle). | [Login (`login`)](#login-login) |
+| `logout` | Discards the current session. | [Logout (`logout`)](#logout-logout) |
+| `timeline` | Displays your own account's timeline. | [Timeline display (`timeline`)](#timeline-display-timeline) |
+| `feed` | Displays a custom feed (feed generator). | [Custom feed display (`feed`)](#custom-feed-display-feed) |
+| `author-feed` | Displays the specified user's feed (posts). | [Specified user feed display (`author-feed`)](#specified-user-feed-display-author-feed) |
+| `post` | Posts a post (currently text only). | [Post (`post`)](#post-post) |
+| `posts` | Make multiple posts (thread posts, etc.). | [Multiple posts (posts) (`posts`)](#Multiple posts posts) |
+| `reply` | Reply to the specified post. | [Reply (`reply`)](#reply-reply) |
+| `repost` | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
+| `quote` | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
+| `like` | Like the specified post. | [Like (`like`)](#like-like) |
+| `thread` | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
+| `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
+| `info` | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
+| `size` | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
+| `help` | Display help information for a list of commands. | [Command list help display (`help`)](#command-list-help-display-help) |
+| `version` | Displays version information for the bsky command. | [bsky command version number display (`version`)](#bsky-command-version-number-display-version) |
 
 # Reference by command
 Details for each command outlined in [Command](#command) are provided below.
@@ -106,22 +108,23 @@ Discards the session (login state).
 ## Timeline display (`timeline`)
 Displays the timeline of the account you are logged in to (posts by yourself and users you follow, etc.).
 
-```bsky timeline [--limit <maximum display count>] [--next] [--output-id]```
+```bsky timeline [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `timeline` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Custom feed display (`feed`)
 Displays posts from the specified custom feed (feed generator).
 
-```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id]```
+```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--record-key <record key>` is an identification string for the user creating the custom feed (feed generator). For example, a typical record key for bsky.app users is `whats-hot` (the one suggested as "Discover" when creating an account).
@@ -132,15 +135,16 @@ Displays posts from the specified custom feed (feed generator).
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Specified user feed display (`author-feed`)
 Displays the feed (posts) of the specified user.
 
-```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
-```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id]```
+```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--filter <filter>` indicates the type of posts to display. The following can be specified.
@@ -155,9 +159,10 @@ Displays the feed (posts) of the specified user.
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `author-feed` command.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Post (`post`)
-Post. Currently only text can be specified.
+Make a post.
 
 ```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -170,12 +175,40 @@ Post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
+## Multiple posts (`posts`)
+Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
+
+```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--langs '<language code>[,...]']```
+
+- `--mode <multiple post mode>` specifies the relationship between multiple posts. The following can be specified.
+
+| String specified for `<multiple post mode>` | Posting operation overview |
+| --- | --- |
+| `thread` | Posts other than the first are replies to the **previous post**. This is the default if the `--mode` option is not specified. |
+| `sibling` | Posts other than the first post are replies to the **first post**. |
+| `independence` | All posts are independent posts and are not related to replies. |
+
+- `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+- `--text-files '<file path>[:...]'` specifies the path of the file containing the text to be posted. Specify multiple file paths by separating them with colons.
+  - Example: `--text-files '/path/to/a.txt:/path/to/b.txt'`
+- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+
+The post will be displayed as the execution result.
+
+The order of multiple posts will be the text specified in `--text` -> the order specified in the enumeration of `--text-files`.
+
+Either `--text` or `--text-files` must be specified.
+
+The total maximum number of posts will be 10.
+
+Images and link index are not currently supported.
+
 ## Reply (`reply`)
-Reply to the specified post. Currently only text can be specified.
+Reply to the specified post.
 
 ```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -192,7 +225,7 @@ Reply to the specified post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
@@ -206,8 +239,10 @@ Repost (share to your followers) the specified post.
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to be reposted.
 
+As the execution result, the post to be reposted and the repost uri (AT-URI) will be displayed.
+
 ## Quote post (`quote`)
-Quoting and posting the specified post. Currently only text can be specified.
+Quoting and posting the specified post.
 
 ```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -224,7 +259,7 @@ Quoting and posting the specified post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
@@ -238,20 +273,21 @@ Like the specified post.
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to be liked.
 
-As a result of the execution, the uri (AT-URI) and cid of the post to be liked will be displayed.
+As a result of the execution, the post to be liked and the like uri (AT-URI) will be displayed.
 
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
 
-```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output- id]```
+```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via]```
 
-```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output -id]```
+```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate which posts will be displayed in the thread.
 - `--depth <maximum number of levels to display replies to specified post>` specifies the maximum number of layers to display in the chain (layers) of replies to replies... to the specified post. You can specify a value from 0 to 1000 (default is 6 if the `--depth` option is omitted).
 - `--parent-height <maximum number of levels to display replies to from specified post>` specifies the maximum number of levels to display the chain (layer) of reply destination from the specified post. You can specify a value from 0 to 1000 (default is 80 if the `--parent-height` option is omitted).
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 As a result, reply-related threads centered on the specified post will be displayed. The index of the specified post is 0, the reply direction is an index starting with a negative number, and the reply to the post is an index starting with a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
 
@@ -309,6 +345,23 @@ y only the specified targets. If omitted, all targets will be displayed.
 | `--path` | Display path information for related directories and files. |
 | `--config` | Display customization information. |
 | `--profile` | Displays the profile name of the active (not logged out) session. `(default)` is the session when no profile option is specified as a global option. |
+
+## Size display (`size`)
+Displays the number of characters in the specified text.
+
+```bsky size [--text '<text>'] [--text-files '<test file path>[:...]'] [--count-only]```
+
+- `--text '<text>'` specifies the text of the post candidate whose character count is to be displayed. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+- `--text-files '<text file path>[:...]'` specifies the path of the file containing the text of the post candidate whose character count is to be displayed. For multiple files, specify them by separating them with colons.
+- `--count-only` displays only the number of characters if specified.
+
+Either `--text` or `--text-files` must be specified.
+
+Newlines at the end of `<text>` are ignored.
+
+URL shortening is not currently supported.
+
+If `--count-only` is not specified, whether the post limit of 300 characters is exceeded or not and the text file path will also be displayed.
 
 ## Command list help display (`help`)
 Display a list of commands.
