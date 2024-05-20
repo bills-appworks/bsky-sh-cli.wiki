@@ -67,22 +67,23 @@ You can display help for each command by specifying help next to each command as
 
 | Command name | Overview | Reference by command |
 | --- | --- | --- |
-| login | Establishes a session with the specified account (handle). | [Login (`login`)](#login-login) |
-| logout | Discards the current session. | [Logout (`logout`)](#logout-logout) |
-| timeline | Displays your own account's timeline. | [Timeline display (`timeline`)](#timeline-display-timeline) |
-| feed | Displays a custom feed (feed generator). | [Custom feed display (`feed`)](#custom-feed-display-feed) |
-| author-feed | Displays the specified user's feed (posts). | [Specified user feed display (`author-feed`)](#specified-user-feed-display-author-feed) |
-| post | Posts a post (currently text only). | [Post (`post`)](#post-post) |
-| reply | Reply to the specified post. | [Reply (`reply`)](#reply-reply) |
-| repost | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
-| quote | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
-| like | Like the specified post. | [Like (`like`)](#like-like) |
-| thread | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
-| profile | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
-| info | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
-| size | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
-| help | Display help information for a list of commands. | [Command list help display (`help`)](#command-list-help-display-help) |
-| version | Displays version information for the bsky command. | [bsky command version number display (`version`)](#bsky-command-version-number-display-version) |
+| `login` | Establishes a session with the specified account (handle). | [Login (`login`)](#login-login) |
+| `logout` | Discards the current session. | [Logout (`logout`)](#logout-logout) |
+| `timeline` | Displays your own account's timeline. | [Timeline display (`timeline`)](#timeline-display-timeline) |
+| `feed` | Displays a custom feed (feed generator). | [Custom feed display (`feed`)](#custom-feed-display-feed) |
+| `author-feed` | Displays the specified user's feed (posts). | [Specified user feed display (`author-feed`)](#specified-user-feed-display-author-feed) |
+| `post` | Posts a post (currently text only). | [Post (`post`)](#post-post) |
+| `posts` | Make multiple posts (thread posts, etc.). | [Multiple posts (posts) (`posts`)](#Multiple posts posts) |
+| `reply` | Reply to the specified post. | [Reply (`reply`)](#reply-reply) |
+| `repost` | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
+| `quote` | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
+| `like` | Like the specified post. | [Like (`like`)](#like-like) |
+| `thread` | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
+| `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
+| `info` | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
+| `size` | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
+| `help` | Display help information for a list of commands. | [Command list help display (`help`)](#command-list-help-display-help) |
+| `version` | Displays version information for the bsky command. | [bsky command version number display (`version`)](#bsky-command-version-number-display-version) |
 
 # Reference by command
 Details for each command outlined in [Command](#command) are provided below.
@@ -161,7 +162,7 @@ Displays the feed (posts) of the specified user.
 - `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
 
 ## Post (`post`)
-Post. Currently only text can be specified.
+Make a post.
 
 ```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -174,12 +175,40 @@ Post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
+## Multiple posts (`posts`)
+Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
+
+```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--langs '<language code>[,...]']```
+
+- `--mode <multiple post mode>` specifies the relationship between multiple posts. The following can be specified.
+
+| String specified for `<multiple post mode>` | Posting operation overview |
+| --- | --- |
+| `thread` | Posts other than the first are replies to the **previous post**. This is the default if the `--mode` option is not specified. |
+| `sibling` | Posts other than the first post are replies to the **first post**. |
+| `independence` | All posts are independent posts and are not related to replies. |
+
+- `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+- `--text-files '<file path>[:...]'` specifies the path of the file containing the text to be posted. Specify multiple file paths by separating them with colons.
+  - Example: `--text-files '/path/to/a.txt:/path/to/b.txt'`
+- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+
+The post will be displayed as the execution result.
+
+The order of multiple posts will be the text specified in `--text` -> the order specified in the enumeration of `--text-files`.
+
+Either `--text` or `--text-files` must be specified.
+
+The total maximum number of posts will be 10.
+
+Images and link index are not currently supported.
+
 ## Reply (`reply`)
-Reply to the specified post. Currently only text can be specified.
+Reply to the specified post.
 
 ```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -196,7 +225,7 @@ Reply to the specified post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
@@ -210,8 +239,10 @@ Repost (share to your followers) the specified post.
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to be reposted.
 
+As the execution result, the post to be reposted and the repost uri (AT-URI) will be displayed.
+
 ## Quote post (`quote`)
-Quoting and posting the specified post. Currently only text can be specified.
+Quoting and posting the specified post.
 
 ```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>] [--langs '<language code>[,...]']```
 
@@ -228,7 +259,7 @@ Quoting and posting the specified post. Currently only text can be specified.
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 
-As a result of execution, the uri (AT-URI), cid, and text of the post will be displayed.
+The post will be displayed as the execution result.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
@@ -242,7 +273,7 @@ Like the specified post.
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to be liked.
 
-As a result of the execution, the uri (AT-URI) and cid of the post to be liked will be displayed.
+As a result of the execution, the post to be liked and the like uri (AT-URI) will be displayed.
 
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
