@@ -12,9 +12,23 @@ The goal of this tool is to be able to run it using a shell script execution env
 It is currently under development and will be enriched with functionality in the future.
 
 ## How to use
-There is no installer at this time. Please deploy the provided files to any directory.
+You can install (copy files, edit the login script to set the environment variable PATH) by running `install.sh` included in the provided file. When you run `install.sh`, the installation destination etc. will be confirmed. 
 
-There is a file called `bsky` under the `bin` directory of the provided files, and this is the startup command.
+If you install it as a super user (sudo or root user), it will be configured for use by all users. If you install it as a general user, it will be set so that it can only be used by the user who installed it.
+
+Execution example:
+```
+# Install as super user
+sudo ./install.sh
+```
+```
+# Installation as a general user
+./install.sh
+```
+
+For details, please refer to [Installation document](INSTALL.md).
+
+There is a file called `bsky` under the `bin` subdirectory of the installation destination, and this is the startup command.
 
 Launch the bsky command from the shell by specifying the path, just like any common command or shell script.
 
@@ -82,6 +96,8 @@ For example, to get help for the `post` command, run it as follows:
 
 ```bsky post help```
 
+Please also refer to the [Command Line Reference](https://github.com/bills-appworks/bsky-sh-cli/wiki/Command-Line-Reference) on [Wiki](https://github.com/bills-appworks/bsky-sh-cli/wiki).
+
 ## Summary of what you can (and cannot) do at the moment
 - What you can do
   - Login/logout (creation/deletion of session information (login connection information))
@@ -112,7 +128,7 @@ In addition to the provided files to be deployed, generate and use the following
 - `$HOME/.bsky_sh_cli_rc` file
   - A file that describes settings to customize this tool. Not created by default. The `.bsky_sh_cli_rc.sample` file included in the provided files is a sample. If you want to customize this tool, rename this file, deploy it to your `$HOME` directory, and configure it.
 - Create a file under the `/tmp/` directory
-  - In the future, we plan to use the /tmp/ directory as a temporary file creation directory for attaching image files, etc.
+  - Use the /tmp/ directory (depend on system configuration) as a temporary file creation directory for attaching image files, etc.
 
 ## Required tools
 This tool uses the following tools in addition to general Unix-like tools used in shell scripts.
@@ -137,7 +153,7 @@ Connection information (authentication information/session information) is saved
 It is currently under development, and we will expand the compatible API in the future.
 
 > [!NOTE]
-> - The API file `com.atproto.server.createSession` saves the JWT returned after successful authentication in the session management file, and most other APIs retrieve the JWT from the session management file and use it for authentication. The session management file is `$HOME/.bsky_sh_cli/_bsky_sh_cli_session` by default, and `$HOME/.bsky_sh_cli/\<profile name>_session` when a profile is specified.
+> - The API file `com.atproto.server.createSession` saves the JWT returned after successful authentication in the session management file, and most other APIs retrieve the JWT from the session management file and use it for authentication. The session management file is `$HOME/.bsky_sh_cli/_bsky_sh_cli_session` by default, and `$HOME/.bsky_sh_cli/<profile name>_session` when a profile is specified.
 > - Session will not be updated automatically. If the API execution result output is an `ExpiredToken` error, please update the session using the following method.
 >   - Specify the value of `SESSION_REFRESH_JWT` in the session management file as a parameter of the API file `com.atproto.server.refreshSession` and execute.
 >   - Execute any bsky command
