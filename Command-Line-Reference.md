@@ -167,9 +167,11 @@ Displays the feed (posts) of the specified user.
 ## Post (`post`)
 Make a post.
 
-```bsky post --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky post [--text '<text>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+  - If this option is omitted, text is entered from standard input (pipe/redirect/interactive).
+  - If standard input (pipe/redirect) is specified, this option is ignored.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
@@ -221,13 +223,15 @@ Images and link index are not currently supported.
 ## Reply (`reply`)
 Reply to the specified post.
 
-```bsky reply --index <index> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --index <index> [--text '<text>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
 
-```bsky reply --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --uri <AT-URI> --cid <CID> [--text '<text>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+  - If this option is omitted, text is entered from standard input (pipe/redirect/interactive).
+  - If standard input (pipe/redirect) is specified, this option is ignored.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
@@ -263,13 +267,15 @@ As the execution result, the post to be reposted and the repost uri (AT-URI) wil
 ## Quote post (`quote`)
 Quoting and posting the specified post.
 
-```bsky quote --index <index> --text '<text>' [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --index <index> [--text '<text>'] [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
 
-```bsky quote --uri <AT-URI> --cid <CID> --text '<text>' [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --uri <AT-URI> --cid <CID> [--text '<text>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
+  - If this option is omitted, text is entered from standard input (pipe/redirect/interactive).
+  - If standard input (pipe/redirect) is specified, this option is ignored.
 - `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
