@@ -188,7 +188,7 @@ If you specify an image, a link card will not be generated even if a link URL ex
 ## Multiple posts (`posts`)
 Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
 
-```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--langs '<language code>[,...]'] [--output-json]```
+```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--langs '<language code>[,...]'] [--separator-prefix '<delimiter string>'] [--output-json]```
 
 - `--mode <multiple post mode>` specifies the relationship between multiple posts. The following can be specified.
 
@@ -202,6 +202,10 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 - `--text-files '<file path>[:...]'` specifies the path of the file containing the text to be posted. Specify multiple file paths by separating them with colons.
   - Example: `--text-files '/path/to/a.txt:/path/to/b.txt'`
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--separator-prefix '<separator string>` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified <separator string>.
+  - The delimiter line itself is excluded from the post.
+  - In the delimiter line, everything from <separator string> to the end of the line (line break) is ignored (treated as a comment).
+  - If the content of the separated unit is just a line break, that part will be excluded from the post.
 - `--output-json` outputs in JSON format. The content will change depending on the `--mode` option.
 
 | String specified for `<multiple post mode>` in the `--mode` option | JSON output content |
@@ -212,7 +216,9 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 
 The post will be displayed as the execution result.
 
-The order of multiple posts will be the text specified in `--text` -> the order specified in the enumeration of `--text-files`.
+Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-files` option, and standard input (pipe/redirect) are specified, input will be interactive.
+
+Standard input (pipe/redirect), `--text` option, and `--text-files` option can be specified at the same time. The order of multiple submissions will be text specified in standard input -> text specified in `--text` -> files specified in `--text-files`.
 
 Either `--text` or `--text-files` must be specified.
 
