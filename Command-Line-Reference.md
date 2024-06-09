@@ -202,9 +202,9 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 - `--text-files '<file path>[:...]'` specifies the path of the file containing the text to be posted. Specify multiple file paths by separating them with colons.
   - Example: `--text-files '/path/to/a.txt:/path/to/b.txt'`
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
-- `--separator-prefix '<separator string>` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified <separator string>.
+- `--separator-prefix '<separator string>'` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified `<separator string>`.
   - The delimiter line itself is excluded from the post.
-  - In the delimiter line, everything from <separator string> to the end of the line (line break) is ignored (treated as a comment).
+  - In the delimiter line, everything from `<separator string>` to the end of the line (line break) is ignored (treated as a comment).
   - If the content of the separated unit is just a line break, that part will be excluded from the post.
 - `--output-json` outputs in JSON format. The content will change depending on the `--mode` option.
 
@@ -390,16 +390,22 @@ y only the specified targets. If omitted, all targets will be displayed.
 ## Size display (`size`)
 Displays the number of characters in the specified text.
 
-```bsky size [--text '<text>'] [--text-files '<test file path>[:...]'] [--count-only] [--output-json]```
+```bsky size [--text '<text>'] [--text-files '<test file path>[:...]'] [--separator-prefix '<separator string>'] [--count-only] [--output-json]```
 
 - `--text '<text>'` specifies the text of the post candidate whose character count is to be displayed. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--text-files '<text file path>[:...]'` specifies the path of the file containing the text of the post candidate whose character count is to be displayed. For multiple files, specify them by separating them with colons.
+- `--separator-prefix '<separator string>'` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified `<separator string>`.
+  - The delimiter line itself is excluded from the post.
+  - In the delimiter line, everything from `<separator string>` to the end of the line (line break) is ignored (treated as a comment).
+  - If the content of the separated unit is just a line break, that part will be excluded from the post.
 - `--count-only` displays only the number of characters if specified.
 - `--output-json` outputs in JSON format. The `--count-only` option is ignored.
 
-Either `--text` or `--text-files` must be specified.
+Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-files` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
-Newlines at the end of `<text>` are ignored.
+Standard input (pipe/redirect), `--text` option, and `--text-files` option can be specified at the same time.
+
+Newlines at the end of text are ignored.
 
 URL shortening is not currently supported.
 
