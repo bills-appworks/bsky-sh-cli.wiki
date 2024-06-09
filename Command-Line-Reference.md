@@ -220,8 +220,6 @@ Text can be specified from standard input (pipe/redirect/interactive). If none o
 
 Standard input (pipe/redirect), `--text` option, and `--text-files` option can be specified at the same time. The order of multiple submissions will be text specified in standard input -> text specified in `--text` -> files specified in `--text-files`.
 
-Either `--text` or `--text-files` must be specified.
-
 The total maximum number of posts will be 10.
 
 Images and link index are not currently supported.
