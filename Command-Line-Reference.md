@@ -167,7 +167,7 @@ Displays the feed (posts) of the specified user.
 ## Post (`post`)
 Make a post.
 
-```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
   - If standard input (pipe/redirect) is specified, this option is ignored.
@@ -180,6 +180,14 @@ Make a post.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
+
+| String specified for `<display mode>` | URL display method |
+| --- | --- |
+| `omit-tail` | If the URL is longer than a certain length, it will be shortened by omitting the last part. This is the default if the `--url` option is not specified. |
+| `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
+| `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
+
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
@@ -194,7 +202,7 @@ If you specify an image, a link card will not be generated even if a link URL ex
 ## Multiple posts (`posts`)
 Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
 
-```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--langs '<language code>[,...]'] [--separator-prefix '<delimiter string>'] [--output-json]```
+```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--url <display mode>] [--langs '<language code>[,...]'] [--separator-prefix '<delimiter string>'] [--output-json]```
 
 - `--mode <multiple post mode>` specifies the relationship between multiple posts. The following can be specified.
 
@@ -207,6 +215,14 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--text-files '<file path>[:...]'` specifies the path of the file containing the text to be posted. Specify multiple file paths by separating them with colons.
   - Example: `--text-files '/path/to/a.txt:/path/to/b.txt'`
+- `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
+
+| String specified for `<display mode>` | URL display method |
+| --- | --- |
+| `omit-tail` | If the URL is longer than a certain length, it will be shortened by omitting the last part. This is the default if the `--url` option is not specified. |
+| `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
+| `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
+
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--separator-prefix '<separator string>'` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified `<separator string>`.
   - The delimiter line itself is excluded from the post.
@@ -233,9 +249,9 @@ Images and link index are not currently supported.
 ## Reply (`reply`)
 Reply to the specified post.
 
-```bsky reply --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
 
-```bsky reply --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
@@ -250,6 +266,14 @@ Reply to the specified post.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
+
+| String specified for `<display mode>` | URL display method |
+| --- | --- |
+| `omit-tail` | If the URL is longer than a certain length, it will be shortened by omitting the last part. This is the default if the `--url` option is not specified. |
+| `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
+| `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
+
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
@@ -283,9 +307,9 @@ As the execution result, the post to be reposted and the repost uri (AT-URI) wil
 ## Quote post (`quote`)
 Quoting and posting the specified post.
 
-```bsky quote --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
 
-```bsky quote --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
@@ -300,6 +324,14 @@ Quoting and posting the specified post.
   - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
+
+| String specified for `<display mode>` | URL display method |
+| --- | --- |
+| `omit-tail` | If the URL is longer than a certain length, it will be shortened by omitting the last part. This is the default if the `--url` option is not specified. |
+| `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
+| `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
+
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
