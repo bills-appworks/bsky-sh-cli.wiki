@@ -199,6 +199,8 @@ Text can be specified from standard input (pipe/redirect/interactive). If none o
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
 
+Newlines at the end of text are ignored.
+
 ## Multiple posts (`posts`)
 Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
 
@@ -246,6 +248,8 @@ The total maximum number of posts will be 10.
 
 Images and link index are not currently supported.
 
+Newlines at the end of text are ignored.
+
 ## Reply (`reply`)
 Reply to the specified post.
 
@@ -284,6 +288,8 @@ Only one of the `--text` option and the `--text-file` option can be specified.
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
+
+Newlines at the end of text are ignored.
 
 ## Repost (`repost`)
 Repost (share to your followers) the specified post.
@@ -342,6 +348,8 @@ Only one of the `--text` option and the `--text-file` option can be specified.
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
 If you specify an image, a link card will not be generated even if a link URL exists in the text.
+
+Newlines at the end of text are ignored.
 
 ## Like (`like`)
 Like the specified post.
