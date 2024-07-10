@@ -457,8 +457,6 @@ Standard input (pipe/redirect), `--text` option, and `--text-files` option can b
 
 Newlines at the end of text are ignored.
 
-URL shortening is not currently supported.
-
 If `--count-only` is not specified, whether the post limit of 300 characters is exceeded or not and the text file path will also be displayed.
 
 ## Command list help display (`help`)
