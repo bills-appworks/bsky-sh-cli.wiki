@@ -108,24 +108,25 @@ Discards the session (login state).
 ## Timeline display (`timeline`)
 Displays the timeline of the account you are logged in to (posts by yourself and users you follow, etc.).
 
-```bsky timeline [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky timeline [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `timeline` command.
+- `--output-langs` instructs to display tha language information specified at the time of posting.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
-- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getTimeline`. The `--output-id` and `--output-via` options are ignored.
+- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getTimeline`. The `--output-langs`, `--output-id` and `--output-via` options are ignored.
 
 ## Custom feed display (`feed`)
 Displays posts from the specified custom feed (feed generator).
 
-```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky feed --actor <handle or DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky feed --handle <handle> --record-key <record key> [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky feed --did <DID> --record-key <record key> [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky [--url] <bsky.app feed URL> [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--record-key <record key>` is an identification string for the user creating the custom feed (feed generator). For example, a typical record key for bsky.app users is `whats-hot` (the one suggested as "Discover" when creating an account).
@@ -135,18 +136,19 @@ Displays posts from the specified custom feed (feed generator).
   - `https://bsky.app/profile/bsky.app/feed/whats-hot`
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `feed` command.
+- `--output-langs` instructs to display tha language information specified at the time of posting.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
-- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getFeed`. The `--output-id` and `--output-via` options are ignored.
+- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getFeed`. The `--output-langs`, `--output-id` and `--output-via` options are ignored.
 
 ## Specified user feed display (`author-feed`)
 Displays the feed (posts) of the specified user.
 
-```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky author-feed --actor <handle or DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky author-feed --handle <handle> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-id] [--output-via] [--output-json]```
+```bsky author-feed --did <DID> [--filter <filter>] [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
 - `--actor`, `--handle`, `--did` specify the user who created the custom feed (feed generator). The only difference between them is the type of handle and DID (internal ID that indicates the user) that can be specified.
 - `--filter <filter>` indicates the type of posts to display. The following can be specified.
@@ -160,14 +162,15 @@ Displays the feed (posts) of the specified user.
 
 - `--limit <maximum number of posts>` indicates the maximum number of posts to display. The specified number of posts may not always be displayed, such as deleted posts, etc., which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `author-feed` command.
+- `--output-langs` instructs to display tha language information specified at the time of posting.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
-- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getAuthorFeed`. The `--output-id` and `--output-via` options are ignored.
+- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getAuthorFeed`. The `--output-langs`, `--output-id` and `--output-via` options are ignored.
 
 ## Post (`post`)
 Make a post.
 
-```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
   - If standard input (pipe/redirect) is specified, this option is ignored.
@@ -189,6 +192,7 @@ Make a post.
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
 The post will be displayed as the execution result.
@@ -204,7 +208,7 @@ Newlines at the end of text are ignored.
 ## Multiple posts (`posts`)
 Make multiple posts. You can select thread posts, etc. Currently only text can be specified.
 
-```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--url <display mode>] [--langs '<language code>[,...]'] [--separator-prefix '<delimiter string>'] [--output-json]```
+```bsky posts [--mode <multiple post mode>] [--text '<text>'] [--text-files '<file path>[:...]'] [--url <display mode>] [--langs '<language code>[,...]'] [--separator-prefix '<delimiter string>'] [--preview] [--output-json]```
 
 - `--mode <multiple post mode>` specifies the relationship between multiple posts. The following can be specified.
 
@@ -230,6 +234,7 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
   - The delimiter line itself is excluded from the post.
   - In the delimiter line, everything from `<separator string>` to the end of the line (line break) is ignored (treated as a comment).
   - If the content of the separated unit is just a line break, that part will be excluded from the post.
+- `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. The content will change depending on the `--mode` option.
 
 | String specified for `<multiple post mode>` in the `--mode` option | JSON output content |
@@ -253,9 +258,9 @@ Newlines at the end of text are ignored.
 ## Reply (`reply`)
 Reply to the specified post.
 
-```bsky reply --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
-```bsky reply --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky reply --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to which you are replying.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to which you are replying.
@@ -279,6 +284,7 @@ Reply to the specified post.
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
 The post will be displayed as the execution result.
@@ -313,9 +319,9 @@ As the execution result, the post to be reposted and the repost uri (AT-URI) wil
 ## Quote post (`quote`)
 Quoting and posting the specified post.
 
-```bsky quote --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --index <index> [--text '<text>'] [--text-file '<path to text file>'] [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
-```bsky quote --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--output-json]```
+```bsky quote --uri <AT-URI> --cid <CID> [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to quote.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to quote.
@@ -339,6 +345,7 @@ Quoting and posting the specified post.
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
 - `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
 The post will be displayed as the execution result.
@@ -373,17 +380,18 @@ As a result of the execution, the post to be liked and the like uri (AT-URI) wil
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
 
-```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via] [--output-json]```
+```bsky --index <index> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
-```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-id] [--output-via] [--output-json]```
+```bsky --uri <AT-URI> [--depth <maximum number of levels to display replies to specified post>] [--parent-height <maximum number of levels to display replies to from specified post>] [--output-langs] [--output-id] [--output-via] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate which posts will be displayed in the thread.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate which posts will be displayed in the thread.
 - `--depth <maximum number of levels to display replies to specified post>` specifies the maximum number of layers to display in the chain (layers) of replies to replies... to the specified post. You can specify a value from 0 to 1000 (default is 6 if the `--depth` option is omitted).
 - `--parent-height <maximum number of levels to display replies to from specified post>` specifies the maximum number of levels to display the chain (layer) of reply destination from the specified post. You can specify a value from 0 to 1000 (default is 80 if the `--parent-height` option is omitted).
+- `--output-langs` instructs to display tha language information specified at the time of posting.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
-- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPostThread`. The `--output-id` and `--output-via` options are ignored.
+- `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPostThread`. The `--output-langs`, `--output-id` and `--output-via` options are ignored.
 
 As a result, reply-related threads centered on the specified post will be displayed. The index of the specified post is 0, the reply direction is an index starting with a negative number, and the reply to the post is an index starting with a positive number. Since there may be multiple replies to a post, a tree structure will be created that shows the number of replies at each level, separated by hyphens.
 
