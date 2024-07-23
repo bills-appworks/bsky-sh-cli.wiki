@@ -1,4 +1,4 @@
-Compatible version: v0.8.0
+_Compatible version: v0.8.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
