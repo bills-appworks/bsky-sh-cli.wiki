@@ -192,7 +192,7 @@ Make a post.
 | `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
-- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--langs '<language code>[,...]'` specifies the language code (en, ja, pt, etc.) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
@@ -230,7 +230,7 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 | `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
-- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--langs '<language code>[,...]'` specifies the language code (en, ja, pt, etc.) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--separator-prefix '<separator string>'` splits posts within a single specified text (`--text` option, a file specified by the `--text-files` option, or standard input) at lines starting with the specified `<separator string>`.
   - The delimiter line itself is excluded from the post.
   - In the delimiter line, everything from `<separator string>` to the end of the line (line break) is ignored (treated as a comment).
@@ -284,7 +284,7 @@ Reply to the specified post.
 | `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
-- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--langs '<language code>[,...]'` specifies the language code (en, ja, pt, etc.) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
@@ -345,7 +345,7 @@ Quoting and posting the specified post.
 | `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
 | `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 
-- `--langs '<language code>[,...]'` specifies the language code (such as en or ja) included in the post. For multiple language codes, specify them as a comma-separated list.
+- `--langs '<language code>[,...]'` specifies the language code (en, ja, pt, etc.) included in the post. For multiple language codes, specify them as a comma-separated list.
 - `--preview` does not actually post, but only displays (previews) the content of the post for confirmation.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
