@@ -74,7 +74,7 @@ You can display help for each command by specifying help next to each command as
 | `feed` | Displays a custom feed (feed generator). | [Custom feed display (`feed`)](#custom-feed-display-feed) |
 | `author-feed` | Displays the specified user's feed (posts). | [Specified user feed display (`author-feed`)](#specified-user-feed-display-author-feed) |
 | `post` | Posts a post (currently text only). | [Post (`post`)](#post-post) |
-| `posts` | Make multiple posts (thread posts, etc.). | [Multiple posts (posts) (`posts`)](#Multiple posts posts) |
+| `posts` | Make multiple posts (thread posts, etc.). | [Multiple posts (`posts`)](#multiple-posts-posts) |
 | `reply` | Reply to the specified post. | [Reply (`reply`)](#reply-reply) |
 | `repost` | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
 | `quote` | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
