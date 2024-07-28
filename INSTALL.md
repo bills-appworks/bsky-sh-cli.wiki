@@ -61,8 +61,8 @@ You can change the behavior by specifying the following options when running `in
 - `--skip-rcfile-copy`
   - Skips the Run Commands file installation process.
 - `--config-langs '<language code>[,...]'`
-  - Specify the default language code to be set when posting (e.g. 'en' for English, 'ja' for Japanese).
-  - Multiple languages can be specified separated by commas (e.g. en,ja).
+  - Specify the default language code to be set when posting (e.g. 'en' for English, 'ja' for Japanese, 'pt' for Portuguese).
+  - Multiple languages can be specified separated by commas (e.g. en,ja,pt).
   - Even if you do not set it here, you can specify it individually in the options when posting. The setting here will be the default language code if you do not specify it individually in the options when posting.
   - It will be ignored if the `--skip-config-path` option is specified or if the installation of the Run Commands file is skipped during the confirmation during installation.
 - `--skip-confirm`
