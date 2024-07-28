@@ -256,6 +256,26 @@ Images and link index are not currently supported.
 
 Newlines at the end of text are ignored.
 
+- If the separator string (delimiter line) is enabled by specifying the `--separator-prefix` option, you can use the "delimited section option directive" function. You can specify some command line options by writing `%` as the character immediately after the separator string in the delimiter line.
+  - This allows you to specify options by writing them in text (file) without having to specify them on the command line (or even if you forget to specify them).
+  - You can also change options for each section. For example, posts in the first section can specify langs in English, posts in the second section can specify langs in Japanese, and posts in the third section can specify langs in Portuguese.
+  -The specification by the delimited section option directive is carried over to subsequent posts within the command (separate section, separate file, separate parameter).
+  - Valid options for the delimited section option directive are: If you specify anything other than the following, an error will occur.
+    - `--url <display mode>`
+    - `--langs '<language code>[,...]'`
+  - The following is an example of specifying the delimited section option directive (the separator string is '########').
+    - ```
+      ########% --langs 'en'
+      ######## This post language is English.
+      Hello!
+      ########% --langs 'ja'
+      ######## This post language is Japanese.
+      こんにちは！
+      ########% --langs 'pt'
+      ######## This post language is Portuguese.
+      Olá!
+      ```
+
 ## Reply (`reply`)
 Reply to the specified post.
 
