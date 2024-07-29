@@ -457,7 +457,7 @@ y only the specified targets. If omitted, all targets will be displayed.
 ## Size display (`size`)
 Displays the number of characters in the specified text.
 
-```bsky size [--text '<text>'] [--text-files '<text file path>[:...]'] [--separator-prefix '<separator string>'] [--count-only] [--output-json]```
+```bsky size [--text '<text>'] [--text-files '<text file path>[:...]'] [--separator-prefix '<separator string>'] [--count-only] [--url <display mode>] [--output-json]```
 
 - `--text '<text>'` specifies the text of the post candidate whose character count is to be displayed. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
 - `--text-files '<text file path>[:...]'` specifies the path of the file containing the text of the post candidate whose character count is to be displayed. For multiple files, specify them by separating them with colons.
@@ -466,6 +466,13 @@ Displays the number of characters in the specified text.
   - In the delimiter line, everything from `<separator string>` to the end of the line (line break) is ignored (treated as a comment).
   - If the content of the separated unit is just a line break, that part will be excluded from the post.
 - `--count-only` displays only the number of characters if specified.
+- `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
+
+| String specified for `<display mode>` | URL display method |
+| --- | --- |
+| `omit-tail` | If the URL is longer than a certain length, it will be shortened by omitting the last part. This is the default if the `--url` option is not specified. |
+| `omit-middle` | If the URL is longer than a certain length, it will be shortened by omitting the middle part. |
+| `full` | Makes the URL as specified without shortening it. However, depending on the display client, it may be abbreviated. |
 - `--output-json` outputs in JSON format. The `--count-only` option is ignored.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-files` option, and standard input (pipe/redirect) are specified, input will be interactive.
