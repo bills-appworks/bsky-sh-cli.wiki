@@ -264,17 +264,18 @@ Newlines at the end of text are ignored.
     - `--url <display mode>`
     - `--langs '<language code>[,...]'`
   - The following is an example of specifying the delimited section option directive (the separator string is '########').
-    - ```
-      ########% --langs 'en'
-      ######## This post language is English.
-      Hello!
-      ########% --langs 'ja'
-      ######## This post language is Japanese.
-      こんにちは！
-      ########% --langs 'pt'
-      ######## This post language is Portuguese.
-      Olá!
-      ```
+    ```
+    ########% --langs 'en'
+    ######## This post language is English.
+    Hello!
+    ########% --langs 'ja'
+    ######## This post language is Japanese.
+    こんにちは！
+    ########% --langs 'pt'
+    ######## This post language is Portuguese.
+    Olá!
+    ```
+  - If there is a failure in processing a delimited section option directive (such as specifying an invalid option), it will abort, but previous posts will continue to execute. Therefore, it is recommended to check that there are no errors with the `--preview` option before actually posting.
 
 ## Reply (`reply`)
 Reply to the specified post.
