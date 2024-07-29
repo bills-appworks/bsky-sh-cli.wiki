@@ -476,6 +476,27 @@ Newlines at the end of text are ignored.
 
 If `--count-only` is not specified, whether the post limit of 300 characters is exceeded or not and the text file path will also be displayed.
 
+## Tool update (`update`)
+Update the tool itself to the latest version.
+
+```bsky update [--skip-confirm] [--leave-updater] [--preview]```
+
+- `--skip-confirm` will skip waiting for the final confirmation input to run the update.
+- `--leave-updater` leaves the downloaded update file without deleting it after the update is complete.
+- `--preview` only displays the update process without executing the update.
+
+When you run the command, it will download the latest version of the release package from the GitHub repository ( https://github.com/bills-appworks/bsky-sh-cli ) and run the installer to self-update.
+
+The update target (installation destination) is the bin directory where the executed bsky command exists and the adjacent lib directory.
+
+If you installed as a super user using the sudo command during the previous installation, you will need the same privileges for the installation destination, so please execute bsky update using the sudo command as well.
+
+It is assumed that the installation has already been carried out and the environment has been prepared, so run the latest version of the installer by specifying the option to skip some processes (see [[Installation]] for details) as shown below. I will do it.
+
+```install.sh --install-dir <Upper directory of the bin directory where the bsky command that executed the update exists> --skip-config-path --skip-rcfile-copy --skip-confirm```
+
+If you are using a local repository cloned from GitHub instead of the bsky command installed with the installer, please note that running the bsky update command will cause version control confusion, such as replacing files in the local repository.
+
 ## Command list help display (`help`)
 Display a list of commands.
 
