@@ -275,7 +275,6 @@ Newlines at the end of text are ignored.
     ######## This post language is Portuguese.
     Olá!
     ```
-  - If there is a failure in processing a delimited section option directive (such as specifying an invalid option), it will abort, but previous posts will continue to execute. Therefore, it is recommended to check that there are no errors with the `--preview` option before actually posting.
 
 ## Reply (`reply`)
 Reply to the specified post.
