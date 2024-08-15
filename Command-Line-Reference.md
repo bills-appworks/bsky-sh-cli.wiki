@@ -83,6 +83,7 @@ You can display help for each command by specifying help next to each command as
 | `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
 | `info` | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
 | `size` | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
+| `update` | Update the tool. | [Tool update (`update`)](#tool-update-update)
 | `help` | Display help information for a list of commands. | [Command list help display (`help`)](#command-list-help-display-help) |
 | `version` | Displays version information for the bsky command. | [bsky command version number display (`version`)](#bsky-command-version-number-display-version) |
 
