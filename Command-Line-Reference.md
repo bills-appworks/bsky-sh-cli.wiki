@@ -519,7 +519,7 @@ The update target (installation destination) is the bin directory where the exec
 
 If you installed as a super user using the sudo command during the previous installation, you will need the same privileges for the installation destination, so please execute bsky update using the sudo command as well.
 
-It is assumed that the installation has already been carried out and the environment has been prepared, so run the latest version of the installer by specifying the option to skip some processes (see [[Installation]] for details) as shown below. I will do it.
+It is assumed that the installation has already been carried out and the environment has been prepared, so run the latest version of the installer by specifying the option to skip some processes (see [[INSTALL]] for details) as shown below. I will do it.
 
 ```install.sh --install-dir <Upper directory of the bin directory where the bsky command that executed the update exists> --skip-config-path --skip-rcfile-copy --skip-confirm```
 
