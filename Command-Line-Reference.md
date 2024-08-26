@@ -96,7 +96,7 @@ Performs authentication and establishes a session (login state) with the specifi
 ```bsky login [--handle <handle name>] [--password <password>]```
 
 -  For <handle name>, specify the username of the Bluesky account you are using. The at sign at the beginning of the username is not required. Login using email address is not possible at this time. For the Bluesky default account, the domain name (.bsky.social) is optional. You can also specify a domain that you have set up yourself.
--  For <password>, specify the password corresponding to the handle (user name).
+-  For <password>, specify the password corresponding to the handle (user name). It is recommended to use an app password.
 
 If you omit either or both of `--handle` and `--password`, a prompt will appear on the screen allowing you to enter the omitted item.
 
