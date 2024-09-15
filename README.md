@@ -31,7 +31,7 @@ sh download-install.sh
 
 In addition to the above, there is also a method such as downloading the release archive and running the installer inside.
 
-For details, please refer to [Installation document](INSTALL.md).
+For details, please refer to [Installation document](INSTALL).
 
 There is a file called `bsky` under the `bin` subdirectory of the installation destination, and this is the startup command.
 
@@ -41,7 +41,7 @@ Unless otherwise configured, it is assumed that the `bin` and `lib` directories 
 
 Additionally, the tools listed in [Required tools](#required-tools) below must be executable.
 
-After installation, you can update to the latest version with the `bsky update` command. For details, please refer to the [installation documentation](INSTALL.md).
+After installation, you can update to the latest version with the `bsky update` command. For details, please refer to the [installation documentation](INSTALL).
 
 ## Tutorial
 ### Login (Sign in)
