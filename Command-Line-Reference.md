@@ -517,7 +517,16 @@ When you run the command, it will download the latest version of the release pac
 
 The update target (installation destination) is the bin directory where the executed bsky command exists and the adjacent lib directory.
 
-If you installed as a super user using the sudo command during the previous installation, you will need the same privileges for the installation destination, so please execute bsky update using the sudo command as well.
+If you installed as a super user using the sudo command during the previous installation, you will need the same privileges for the installation destination, so please execute bsky update using the sudo command as well. If you use the sudo command, you will need to set the PATH environment variable for the bsky command, so be sure to specify the `-i` option to set the environment variable when logging in.
+
+If you installed as a super user:
+```
+sudo -i bsky update
+```
+If you installed as a general user:
+```
+bsky update
+```
 
 It is assumed that the installation has already been carried out and the environment has been prepared, so run the latest version of the installer by specifying the option to skip some processes (see [[INSTALL]] for details) as shown below. I will do it.
 
