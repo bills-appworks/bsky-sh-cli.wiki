@@ -458,7 +458,7 @@ By specifying the following display target options, you can display only the spe
 | `--handle` | Displays the handle of the logged in user. |
 | `--did` | Displays the DID of the logged in user. |
 | `--index` | Displays display index information (index number) for timeline/feed/thread commands, etc. If the `--output-id` option is also specified, internal identification information such as AT-URI and cid corresponding to the index number will also be displayed. |
-| `--cursor` | Displays cursor information when paging by specifying the `--next` option with the timeline/feed/thread command, etc. |
+| `--cursor` | Displays cursor information when paging by specifying the `--next` option with the timeline/feed command, etc. |
 | `--output-id` | Also display internal identification information for some displays. |
 | `--output-json` | Output in JSON format. Other options are ignored. |
 
