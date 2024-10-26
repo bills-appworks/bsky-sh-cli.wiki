@@ -81,6 +81,7 @@ You can display help for each command by specifying help next to each command as
 | `like` | Like the specified post. | [Like (`like`)](#like-like) |
 | `thread` | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
 | `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
+| `social` | Displays the specified user's social information (follows/followers). | [Social display (`social`)](#social-display-social) |
 | `info` | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
 | `size` | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
 | `update` | Update the tool. | [Tool update (`update`)](#tool-update-update)
@@ -433,7 +434,7 @@ Displays the specified user's profile.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-json` outputs in JSON format. This will be the response content of the API `app.bsky.actor.getProfile`. The `--output-id` option is ignored.
 
-## Social display(`social`)
+## Social display (`social`)
 Displays the specified user's social information (follows/followers).
 
 ```bsky social --actor <handle or DID> [--follows] [--followers] [--known-followers] [--limit <maximum display count>] [--next] [--output-id] [--output-json]```
@@ -449,8 +450,8 @@ Displays the specified user's social information (follows/followers).
 - `--follows` displays users followed by the user specified int actor/handle/did.
 - `--followers` displays users that are following the user specified in actor/handle/did.
 - `--known-followers` displays users that are following the user specified in actor/handle/did (users followed by the logged-in user).
-- `--limit <maximum number>` indicates the maximum number to display. The specified number may not always be displayed, which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
-- `--next` instructs to display the continuation of the number of items displayed with the previous `social` command.
+- `--limit <maximum number>` indicates the maximum number to display. The specified number may not always be displayed, which are not displayed even if they are counted. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted). This applies to `--follows`/`--followers`, but not to `--known-followers`.
+- `--next` instructs to display the continuation of the number of items displayed with the previous `social` command. This applies to `--follows`/`--followers`, but not to `--known-followers`.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-json` outputs in JSON format. This will be the response content of the API `app.bsky.graph.getFollows`/`app.bsky.graph.getFollowers`/`app.bsky.graph.getKnownFollowers`. The `--output-id` option is ignored.
 
