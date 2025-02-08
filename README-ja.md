@@ -22,7 +22,7 @@ curl https://raw.githubusercontent.com/bills-appworks/bsky-sh-cli/main/download-
 ```
 スーパーユーザで実行する場合：
 ```
-sudo sh download-install.sh
+sudo -s sh download-install.sh
 ```
 一般ユーザで実行する場合：
 ```
@@ -31,7 +31,7 @@ sh download-install.sh
 
 上記の他にも、リリースアーカイブをダウンロードして中に入っているインストーラを実行する方法などもあります。
 
-インストールの詳細は[インストールドキュメント](インストール)を参照してください。
+インストールの詳細は[インストールドキュメント](INSTALL-ja.md)を参照してください。
 
 インストール先の`bin`サブディレクトリの下に`bsky`というファイルがあり、これが起動コマンドです。
 
@@ -41,7 +41,7 @@ sh download-install.sh
 
 また後述の[「必要ツール」](#必要ツール)に記載しているツールが実行可能であることが必要になります。
 
-インストール後は`bsky update`コマンドにより最新版へのアップデートが可能です。詳細や[PDSをセルフホスト](https://rafaeleyng.github.io/self-hosting-a-bluesky-pds-and-using-your-domain-as-your-handle)している場合は[インストールドキュメント](インストール)を参照してください。
+インストール後は`bsky update`コマンドにより最新版へのアップデートが可能です。詳細や[PDSをセルフホスト](https://rafaeleyng.github.io/self-hosting-a-bluesky-pds-and-using-your-domain-as-your-handle)している場合は[インストールドキュメント](INSTALL-ja.md)を参照してください。
 
 ## チュートリアル
 ### ログイン（サインイン）
@@ -150,6 +150,7 @@ Reply:<リプライ件数> Repost:<リポスト件数 Quote:<引用件数> Like:
   - 画像利用時のみ
 - jq
 - sed (GNU sed)
+  - Macの場合は`brew install gnu-sed`等で導入してください。
 
 ## APIラッパースクリプト
 提供ファイル群の`lib/api/`ディレクトリには、`app.`や`com.`等から始まる名前のファイルが存在します。これはBlueskyやAT ProtocolのAPIを呼び出すラッパースクリプトです。

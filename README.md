@@ -22,7 +22,7 @@ curl https://raw.githubusercontent.com/bills-appworks/bsky-sh-cli/main/download-
 ```
 When running as super user:
 ```
-sudo sh download-install.sh
+sudo -s sh download-install.sh
 ```
 When running as a general user:
 ```
@@ -31,7 +31,7 @@ sh download-install.sh
 
 In addition to the above, there is also a method such as downloading the release archive and running the installer inside.
 
-For details, please refer to [Installation document](INSTALL).
+For details, please refer to [Installation document](INSTALL.md).
 
 There is a file called `bsky` under the `bin` subdirectory of the installation destination, and this is the startup command.
 
@@ -41,7 +41,7 @@ Unless otherwise configured, it is assumed that the `bin` and `lib` directories 
 
 Additionally, the tools listed in [Required tools](#required-tools) below must be executable.
 
-After installation, you can update to the latest version with the `bsky update` command. For details, or if you are [self-hosting the AT server (PDS)](https://rafaeleyng.github.io/self-hosting-a-bluesky-pds-and-using-your-domain-as-your-handle), please refer to the [installation documentation](INSTALL).
+After installation, you can update to the latest version with the `bsky update` command. For details, or if you are [self-hosting the AT server (PDS)](https://rafaeleyng.github.io/self-hosting-a-bluesky-pds-and-using-your-domain-as-your-handle), please refer to the [installation documentation](INSTALL.md).
 
 
 ## Tutorial
@@ -151,6 +151,7 @@ We would like to thank everyone who provides and maintains the execution environ
   - Only when using images
 - jq
 - sed (GNU sed)
+  - For Mac, please install it with `brew install gnu-sed` etc.
 
 ## API wrapper script
 In the `lib/api/` directory of the provided files, there are files with names starting with `app.`, `com.`, etc. This is a wrapper script that calls Bluesky and AT Protocol APIs.
