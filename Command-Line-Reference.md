@@ -1,4 +1,4 @@
-_Compatible version: v0.14.0_
+_Compatible version: v0.15.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
@@ -173,19 +173,24 @@ Displays the feed (posts) of the specified user.
 ## Post (`post`)
 Make a post.
 
-```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
+```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--linkcard-index <link index>] [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
+
+```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--image<N> <path to image file> [--alt<N> '<alt text>']]... [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
+
+```bsky post [--text '<text>'] [--text-file '<path to text file>'] [--video <path to video file> [--alt '<alt text>']]... [--url <display mode>] [--langs '<language code>[,...]'] [--preview] [--output-json]```
 
 - `--text '<text>'` specifies the text to post. It is recommended to use single quotes to prevent spaces, newlines, and escaped characters from being interpreted by the shell.
   - If standard input (pipe/redirect) is specified, this option is ignored.
 - `--text-file '<path to text file>'` specifies the path of the file containing the text to be posted. Only a single file can be specified.
   - Example: `--text-file '/path/to/a.txt'`
   - If standard input (pipe/redirect) is specified, this option is ignored.
-- `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
-  - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
-- `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image. This is the description of the image provided for visually impaired and low vision people.
-  - `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
 - `--linkcard-index <link index>` specifies the link URL to display in the link card when the text contains a link URL. If this option is omitted, it is assumed that `<link index>` is set to 1 (targeting the first link URL).
   - `<link index>` specifies a number. Specify the appearance order number of multiple link URLs that exist in the text to generate a link card. If you specify 0, no link card will be generated.
+- `--image<N> <path to image file>` specifies the image to be attached to the post. Up to 4 can be specified.
+  - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
+- `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image/video. This is the description of the image provided for visually impaired and low vision people.
+  - (image only) `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
+- `--video <path to video file>` specifies the video to be attached to the post. Only one can be specified.
 - `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
 
 | String specified for `<display mode>` | URL display method |
@@ -204,7 +209,7 @@ Only one of the `--text` option and the `--text-file` option can be specified.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
-If you specify an image, a link card will not be generated even if a link URL exists in the text.
+If you specify an image/video, a link card will not be generated even if a link URL exists in the text.
 
 Newlines at the end of text are ignored.
 
