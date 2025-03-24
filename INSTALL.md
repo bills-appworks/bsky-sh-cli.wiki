@@ -83,7 +83,7 @@ For general users:
    - Required
      - `curl`
      - `jq`
-     - `sed` : Requires GNU sed. Check for errors when specifying the `-z` option. For Mac, please install it with `brew install gnu-sed` etc.
+     - `sed` : Requires GNU sed. Check for errors when specifying the `-z` option. For Mac, please install it with `brew install gnu-sed` etc. For FreeBSD, please install it with `pkg install gsed` etc.
    - Recommendation
      - `convert` (imagemagick): If it does not exist, display a warning that some image posting and link card functions cannot be used and continue the installation.
      - `file` (libmagic): If it does not exist, display a warning that image posting and link cards cannot be used and continue the installation.
@@ -98,6 +98,7 @@ For general users:
      - The following multiple files are separated by colons (:) to make them valid for any login shell.
        - `/etc/profile.d/bsky_sh_cli.sh` (for bash, etc. *1)
        - `/etc/profile.d/bsky_sh_cli.csh` (for csh/tcsh *1)
+       - `/etc/csh.cshrc` (for csh/tcsh)
        - `/etc/zprofile` (for zsh)
 
        *1: Only if the /etc/profile.d directory exists
