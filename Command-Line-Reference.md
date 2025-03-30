@@ -205,6 +205,8 @@ Make a post.
 
 The post will be displayed as the execution result.
 
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
+
 Only one of the `--text` option and the `--text-file` option can be specified.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
@@ -252,6 +254,8 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 | `independence` | This is the response content for the API `app.bsky.feed.getPosts`, which specifies all posts. |
 
 The post will be displayed as the execution result.
+
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-files` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
@@ -317,6 +321,8 @@ Reply to the specified post.
 
 The post will be displayed as the execution result.
 
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
+
 Only one of the `--text` option and the `--text-file` option can be specified.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
@@ -377,6 +383,8 @@ Quoting and posting the specified post.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
 The post will be displayed as the execution result.
+
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
 
 Only one of the `--text` option and the `--text-file` option can be specified.
 
