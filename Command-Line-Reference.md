@@ -205,6 +205,8 @@ Make a post.
 
 The post will be displayed as the execution result.
 
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
+
 Only one of the `--text` option and the `--text-file` option can be specified.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
@@ -252,6 +254,8 @@ Make multiple posts. You can select thread posts, etc. Currently only text can b
 | `independence` | This is the response content for the API `app.bsky.feed.getPosts`, which specifies all posts. |
 
 The post will be displayed as the execution result.
+
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-files` option, and standard input (pipe/redirect) are specified, input will be interactive.
 
@@ -317,6 +321,8 @@ Reply to the specified post.
 
 The post will be displayed as the execution result.
 
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
+
 Only one of the `--text` option and the `--text-file` option can be specified.
 
 Text can be specified from standard input (pipe/redirect/interactive). If none of the `--text` option, `--text-file` option, and standard input (pipe/redirect) are specified, input will be interactive.
@@ -377,6 +383,8 @@ Quoting and posting the specified post.
 - `--output-json` outputs in JSON format. This is the response content of the API `app.bsky.feed.getPosts`.
 
 The post will be displayed as the execution result.
+
+For information on valid formatting within the text (such as links and hashtags), see [Post text format](#post-text-format).
 
 Only one of the `--text` option and the `--text-file` option can be specified.
 
@@ -574,3 +582,68 @@ Displays the version number of the bsky command.
 This is the same as specifying `--version` as a global option.
 
 ```bsky version```
+
+# Supplementary information
+
+## Post text format
+
+Basically, the specified text is posted literally, but the following strings in the text are treated specially.
+
+### URL
+
+Strings beginning with `http://` or `https://` are recognized as URLs and become hyperlinks to the web page they point to. The URL is checked for validity, so if it is determined to be invalid, it may not be used as a hyperlink.
+
+URLs longer than a certain length will be abbreviated. For details, see the explanation of the `--url` option for each command.
+
+By default, a link card for the web page is generated. For control over the generation of link cards, see the explanation of the `--linkcard-index` option for each command.
+
+If there are other strings before and after the URL, they must be separated from the other strings by a space.
+
+- Example of description (`https://example.com/` is replaced with a hyperlink):
+  ```
+  This URL https://example.com/ is an example domain.
+  ```
+
+- Display example (The bsky command extracts hyperlinks and displays them at the end of the post)
+
+  This URL https://example.com/ is an example domain.
+
+### Hashtag
+
+A string beginning with `#` is recognized as a hashtag and becomes a hyperlink that references posts with the same hashtag.
+
+If there are other strings before and after the hashtag, they must be separated from the other strings by a space.
+
+- Example of description (`#Bluesky` is replaced with a hashtag):
+  ```
+  Hello #Bluesky users
+  ```
+
+  (The bsky command extracts hashtags and displays them at the end of the post)
+
+### Text link
+
+A string written in the format `[text](URL)` is recognized as a text link. The `URL` part is a valid URL string starting with `https://`, etc., as mentioned above. For text links, only the `text` written between `[` and `]` is displayed on the post, and that part becomes a hyperlink to the URL written between `(` and `)`.
+
+If you don't want the `[text](URL)` string to be recognized as a text link and leave it as is, add a backslash character `\` just before it, like this: `\[text](URL)`.
+
+There is no need to separate the text link with a space before or after it.
+
+1. Example of text link
+   - Example of description (`Bluesky` is replaced with a hyperlink):
+     ```
+     Let's all use [Bluesky](https://bsky.app)
+     ```
+   - Display example (The bsky command extracts hyperlinks and displays them at the end of the post):
+
+     Let's all use [Bluesky](https://bsky.app)
+
+2. Example of disabling text link
+   - Example of description (If you write a backslash character just before the text link format, it will not be recognized as a text link and everything other than the backslash will be displayed as is):
+     ```
+     Let's all use `[Bluesky](https://bsky.app)
+     ```
+   - Display example:
+     ```
+     Let's all use [Bluesky](https://bsky.app)
+     ```
