@@ -604,7 +604,7 @@ If there are other strings before and after the URL, they must be separated from
   This URL https://example.com/ is an example domain.
   ```
 
-- Display example
+- Display example (The bsky command extracts hyperlinks and displays them at the end of the post)
 
   This URL https://example.com/ is an example domain.
 
@@ -619,6 +619,8 @@ If there are other strings before and after the hashtag, they must be separated 
   Hello #Bluesky users
   ```
 
+  (The bsky command extracts hashtags and displays them at the end of the post)
+
 ### Text link
 
 A string written in the format `[text](URL)` is recognized as a text link. The `URL` part is a valid URL string starting with `https://`, etc., as mentioned above. For text links, only the `text` written between `[` and `]` is displayed on the post, and that part becomes a hyperlink to the URL written between `(` and `)`.
@@ -628,11 +630,11 @@ If you don't want the `[text](URL)` string to be recognized as a text link and l
 There is no need to separate the text link with a space before or after it.
 
 1. Example of text link
-   - Example of description:
+   - Example of description (`Bluesky` is replaced with a hyperlink):
      ```
      Let's all use [Bluesky](https://bsky.app)
      ```
-   - Display example (`Bluesky` becomes a hyperlink to `https://bsky.app`):
+   - Display example (The bsky command extracts hyperlinks and displays them at the end of the post):
 
      Let's all use [Bluesky](https://bsky.app)
 
