@@ -574,3 +574,66 @@ Displays the version number of the bsky command.
 This is the same as specifying `--version` as a global option.
 
 ```bsky version```
+
+# Supplementary information
+
+## Post text format
+
+Basically, the specified text is posted literally, but the following strings in the text are treated specially.
+
+### URL
+
+Strings beginning with `http://` or `https://` are recognized as URLs and become hyperlinks to the web page they point to. The URL is checked for validity, so if it is determined to be invalid, it may not be used as a hyperlink.
+
+URLs longer than a certain length will be abbreviated. For details, see the explanation of the `--url` option for each command.
+
+By default, a link card for the web page is generated. For control over the generation of link cards, see the explanation of the `--linkcard-index` option for each command.
+
+If there are other strings before and after the URL, they must be separated from the other strings by a space.
+
+- Example of description (`https://example.com/` is replaced with a hyperlink):
+  ```
+  This URL https://example.com/ is an example domain.
+  ```
+
+- Display example
+
+  This URL https://example.com/ is an example domain.
+
+### Hashtag
+
+A string beginning with `#` is recognized as a hashtag and becomes a hyperlink that references posts with the same hashtag.
+
+If there are other strings before and after the hashtag, they must be separated from the other strings by a space.
+
+- Example of description (`#Bluesky` is replaced with a hashtag):
+  ```
+  Hello #Bluesky users
+  ```
+
+### Text link
+
+A string written in the format `[text](URL)` is recognized as a text link. The `URL` part is a valid URL string starting with `https://`, etc., as mentioned above. For text links, only the `text` written between `[` and `]` is displayed on the post, and that part becomes a hyperlink to the URL written between `(` and `)`.
+
+If you don't want the `[text](URL)` string to be recognized as a text link and leave it as is, add a backslash character `\` just before it, like this: `\[text](URL)`.
+
+There is no need to separate the text link with a space before or after it.
+
+1. Example of text link
+   - Example of description:
+     ```
+     Let's all use [Bluesky](https://bsky.app)
+     ```
+   - Display example (`Bluesky` becomes a hyperlink to `https://bsky.app`):
+
+     Let's all use [Bluesky](https://bsky.app)
+
+2. Example of disabling text link
+   - Example of description (If you write a backslash character just before the text link format, it will not be recognized as a text link and everything other than the backslash will be displayed as is):
+     ```
+     Let's all use `[Bluesky](https://bsky.app)
+     ```
+   - Display example:
+     ```
+     Let's all use [Bluesky](https://bsky.app)
+     ```
