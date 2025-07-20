@@ -1,4 +1,4 @@
-_Compatible version: v0.17.0_
+_Compatible version: v0.18.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
@@ -334,12 +334,14 @@ Newlines at the end of text are ignored.
 ## Repost (`repost`)
 Repost (share to your followers) the specified post.
 
-```bsky repost --index <index> [--output-json]```
+```bsky repost --index <index> [--notify-origin-only] [--output-json]```
 
-```bsky repost --uri <AT-URI> --cid <CID> [--output-json]```
+```bsky repost --uri <AT-URI> --cid <CID> [--via-uri <AT-URI> --via-cid <CID>] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This will indicate the post to be reposted.
+- `--notify-origin-only`, if specified, will not notify users who have reposted the target post, but only the user of the post itself. If this option is not specified, the user who reposted will also be notified.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This will indicate the post to be reposted.
+- `--via-uri <AT-URI>` and `--via-cid <CID>` specify the value of `[repost via uri:<AT-URI>]` or `[repost via cid:<CID>]` displayed when the `--output-id` option is specified with the `timeline` or `feed` command. This notifies the user who reposted the target post.
 - `--output-json` outputs in JSON format. The content is as follows. The `--output-id` option is ignored.
 ```
 {
@@ -397,12 +399,14 @@ Newlines at the end of text are ignored.
 ## Like (`like`)
 Like the specified post.
 
-```bsky like --index <index> [--output-json]```
+```bsky like --index <index> [--notify-origin-only] [--output-json]```
 
-```bsky like --uri <AT-URI> --cid <CID> [--output-json]```
+```bsky like --uri <AT-URI> --cid <CID> [--via-uri <AT-URI> --via-cid <CID>] [--output-json]```
 
 - `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` commands, etc. This indicates the post to be liked.
+- `--notify-origin-only`, if specified, will not notify users who have reposted the target post, but only the user of the post itself. If this option is not specified, the user who reposted will also be notified.
 -  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the timeline or feed command. This indicates the post to be liked.
+- `--via-uri <AT-URI>` and `--via-cid <CID>` specify the value of `[repost via uri:<AT-URI>]` or `[repost via cid:<CID>]` displayed when the `--output-id` option is specified with the `timeline` or `feed` command. This notifies the user who reposted the target post.
 - `--output-json` outputs in JSON format. The content is as follows.
 ```
 {
