@@ -645,7 +645,7 @@ There is no need to separate the text link with a space before or after it.
 2. Example of disabling text link
    - Example of description (If you write a backslash character just before the text link format, it will not be recognized as a text link and everything other than the backslash will be displayed as is):
      ```
-     Let's all use `[Bluesky](https://bsky.app)
+     Let's all use \[Bluesky](https://bsky.app)
      ```
    - Display example:
      ```
