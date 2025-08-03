@@ -1,4 +1,4 @@
-_Compatible version: v0.18.0_
+_Compatible version: v0.19.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
@@ -79,6 +79,7 @@ You can display help for each command by specifying help next to each command as
 | `repost` | Repost (share to followers) the specified post. | [Repost (`repost`)](#repost-repost) |
 | `quote` | Quoting the specified post and posting it (currently text only). | [Quote post (`quote`)](#quote-post-quote) |
 | `like` | Like the specified post. | [Like (`like`)](#like-like) |
+| `cancel` | Cancels the specified post, repost, or like. | [Cancel (`cancel`)](#cancel-cancel) |
 | `thread` | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
 | `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
 | `social` | Displays the specified user's social information (follows/followers). | [Social display (`social`)](#social-display-social) |
@@ -416,6 +417,54 @@ Like the specified post.
 ```
 
 As a result of the execution, the post to be liked and the like uri (AT-URI) will be displayed.
+
+## Cancel (`cancel`)
+Cancels the specified post, repost, or like.
+
+```bsky cancel --post --index <index> [--output-json]```
+
+```bsky cancel --post --uri <AT-URI> [--output-json]```
+
+```bsky cancel --repost --index <index> [--output-json]```
+
+```bsky cancel --repost --uri <AT-URI> [--output-json]```
+
+```bsky cancel --like --index <index> [--output-json]```
+
+```bsky cancel --like --uri <AT-URI> [--output-json]```
+
+- `--post` cancels (deletes) the specified post. Posts by others cannot be canceled.
+- `--repost` cancels your own repost of the specified post.
+- `--like` cancels your own like of the specified post.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` displayed at the beginning of posts shown by commands like `timeline` or `feed`. This indicates the post to be canceled.
+- `--uri <AT-URI>` specifies the value of `[uri:<AT-URI>]` displayed when the `--output-id` option is used with commands like `timeline` or `feed`. This indicates the post to be canceled.
+- `--output-json` outputs in JSON format with the following content:
+  - For `--post`:
+  ```
+  {
+    "cancel":<Response from API com.atproto.repo.deleteRecord>,
+    "type":"post",
+    "uri":<URI of the post to be canceled>
+  }
+  ```
+  - For `--repost`:
+  ```
+  {
+    "cancel":<Response from API com.atproto.repo.deleteRecord>,
+    "type":"repost",
+    "uri":<URI of the reposted post to be canceled>,
+    "repostUri":<URI of the repost information (viewer.repost)>
+  }
+  ```
+  - For `--like`:
+  ```
+  {
+    "cancel":<Response from API com.atproto.repo.deleteRecord>,
+    "type":"like",
+    "uri":<URI of the liked post to be canceled>,
+    "likeUri":<URI of the like information (viewer.like)>
+  }
+  ```
 
 ## Displaying threads (reply-related posts) (`thread`)
 Displays the thread (reply destination of the post, chain of replies to the post) related to the specified post.
