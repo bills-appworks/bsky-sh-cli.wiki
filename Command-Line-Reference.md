@@ -1,4 +1,4 @@
-_Compatible version: v0.19.0_
+_Compatible version: v0.20.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
@@ -83,6 +83,7 @@ You can display help for each command by specifying help next to each command as
 | `thread` | Displays the thread (reply relationship) regarding the specified post. | [Displaying threads (reply-related posts) (`thread`)](#displaying-threads-reply-related-posts-thread) |
 | `profile` | Displays the specified user's profile. | [Profile display (`profile`)](#profile-display-profile) |
 | `social` | Displays the specified user's social information (follows/followers). | [Social display (`social`)](#social-display-social) |
+| `bookmark` | Add, list, and delete bookmarks | [Bookmark (`bookmark`)](#bookmark-bookmark) |
 | `info` | Displays information related to the bsky command. | [Displaying bsky command related information (`info`)](#displaying-bsky-command-related-information-info) |
 | `size` | Displays the number of characters in the specified text. | [Size display (`size`)](#size-display-size) |
 | `update` | Update the tool. | [Tool update (`update`)](#tool-update-update)
@@ -520,6 +521,31 @@ Displays the specified user's social information (follows/followers).
 - `--next` instructs to display the continuation of the number of items displayed with the previous `social` command. This applies to `--follows`/`--followers`, but not to `--known-followers`.
 - `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
 - `--output-json` outputs in JSON format. This will be the response content of the API `app.bsky.graph.getFollows`/`app.bsky.graph.getFollowers`/`app.bsky.graph.getKnownFollowers`. The `--output-id` option is ignored.
+
+## Bookmark (`bookmark`)
+Add, list, and delete bookmarks.
+
+```bsky bookmark --add --index <index> [--output-json]```
+
+```bsky bookmark --add --uri <AT-URI> --cid <CID> [--output-json]```
+
+```bsky bookmark --list [--limit <maximum display count>] [--next] [--output-langs] [--output-id] [--output-via] [--output-json]```
+
+```bsky bookmark --delete --index <index> [--output-json]```
+
+```bsky bookmark --delete --uri <AT-URI> [--output-json]```
+
+- `--add` adds the specified post to your bookmarks.
+- `--list` displays a list of posts currently bookmarked.
+- `--delete` deletes the specified post from your bookmarks.
+- `--index <index>` specifies the value of `[ViewIndex:<index>]` that is displayed at the beginning of posts displayed using `timeline` or `feed` or `bookmark --list` commands, etc. This will indicate the post to which you are add or delete from bookmarks.
+-  `--uri <AT-URI> and --cid <CID>` specify the value that will be displayed (`[uri:<AT-URI>]`, `[cid:<CID>]`) when the --output-id option is specified with the `timeline` or `feed` or `bookmark --list` command. This will indicate the post to which you are add or delete from bookmarks.
+- `--limit <maximum number of posts>` indicates the maximum number of posts to display. You can specify a value from 1 to 100 (default is 50 if the `--limit` option is omitted).
+- `--next` instructs to display the continuation of the number of items displayed with the previous `bookmark --list` command.
+- `--output-langs` instructs to display tha language information specified at the time of posting.
+- `--output-id` instructs to display internal identification information such as (AT-)URI and CID.
+- `--output-via` instructs to display the name of the client (app) used for the post, if the information exists in the post data (unofficial field `via`).
+- `--output-json` outputs in JSON format.
 
 ## Displaying bsky command related information (`info`)
 Displays information related to the bsky command.
