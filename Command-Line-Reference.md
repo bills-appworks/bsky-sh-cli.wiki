@@ -192,7 +192,7 @@ Make a post.
   - `<N>` specifies a number from 1 to 4. If omitted, it is the same as specifying 1. Specify it after `--image` without any spaces.
 - `--alt<N> '<alt text>'` specifies the ALT (alternative) text for the image/video. This is the description of the image provided for visually impaired and low vision people.
   - (image only) `<N>` specifies a number from 1 to 4 that corresponds to the image specified in `--image<N>`. If omitted, it is the same as specifying 1. Specify it after `--alt` without any spaces.
-- `--video <path to video file>` specifies the video to be attached to the post. Only one can be specified.
+- `--video <path to video file>` specifies the video to be attached to the post. Only one can be specified. If an animated GIF file is specified, it will be converted into a video.
 - `--url <display mode>` specifies how the URL contained in the post text is displayed. The following can be specified.
 
 | String specified for `<display mode>` | URL display method |
