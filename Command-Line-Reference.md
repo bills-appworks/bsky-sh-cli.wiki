@@ -702,7 +702,7 @@ If there are other strings before and after the hashtag, they must be separated 
 
 ### Cashtag
 
-A string starting with `$` is recognized as a cashtag and becomes a hyperlink that references posts with the same cashtag.
+A string starting with `$` (starting with an alphabet, with alphanumeric characters from the second character onwards, and within 6 characters including the `$`) is recognized as a cashtag and becomes a hyperlink that references posts with the same cashtag.
 
 If there are other strings before and after the cashtag, they must be separated from the other strings by a space or symbol.
 
