@@ -1,4 +1,4 @@
-_Compatible version: v0.20.1_
+_Compatible version: v0.21.0_
 # Format of this document
 The part enclosed in `<>` means to specify the corresponding string. For example, `<password>` is intended to be used to enter a password string in its place.
 
@@ -699,6 +699,14 @@ If there are other strings before and after the hashtag, they must be separated 
   ```
 
   (The bsky command extracts hashtags and displays them at the end of the post)
+
+### Cashtag
+
+A string starting with `$` is recognized as a cashtag and becomes a hyperlink that references posts with the same cashtag.
+
+If there are other strings before and after the cashtag, they must be separated from the other strings by a space or symbol.
+
+The bsky command extracts cashtags and displays them at the end of the post.
 
 ### Text link
 
